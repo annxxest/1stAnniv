@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Passage to Somewhere Only We Know</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #241333;
+    color: #F4E9CF;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 {
+    color: #D9B45B;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: normal;
+}
+
+p {
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+button {
+    padding: 14px 28px;
+    background: #D9B45B;
+    color: #241333;
+    border: none;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #D9B45B;
+}
+
+.card {
+    border: 1px solid #D9B45B;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 0 30px #6B4A9640;
+}
+
+.portal {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    margin: 30px auto;
+    position: relative;
+
+    background: radial-gradient(
+        circle,
+        #000000 0%,
+        #08020E 20%,
+        #32134F 40%,
+        #8D50C9 58%,
+        #D9B45B 68%,
+        #6B4A96 75%,
+        #241333 100%
+    );
+
+    box-shadow:
+        0 0 30px #A66AE8,
+        0 0 70px #D9B45B,
+        0 0 120px #6B4A96;
+
+    animation: portalFloat 3s ease-in-out infinite,
+               portalPulse 4s ease-in-out infinite alternate;
+}
+
+/* Rotating outer ring */
+
+.portal::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+
+    border-radius: 50%;
+
+    border: 4px solid transparent;
+
+    border-top-color: #D9B45B;
+    border-bottom-color: #A66AE8;
+
+    filter: drop-shadow(0 0 12px #D9B45B);
+
+    animation: portalSpin 6s linear infinite;
+}
+
+/* Inner swirling ring */
+
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+
+    border-radius: 50%;
+
+    border: 2px solid #B982EE;
+
+    box-shadow:
+        inset 0 0 25px #8D50C9,
+        0 0 20px #D9B45B;
+
+    animation: portalSpin 4s linear infinite reverse;
+}
+
+@keyframes portalFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+@keyframes portalPulse {
+    from {
+        scale: 0.92;
+    }
+
+    to {
+        scale: 1.12;
+    }
+}
+
+@keyframes portalSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.portal-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    margin: 0;
+    z-index: 5;
+
+    background: #D9B45B;
+    color: #241333;
+
+    box-shadow: 0 0 25px #D9B45B;
+}
+
+/* Keep the button centered when hovered */
+
+.portal-button:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 40px #D9B45B;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 20px;
+    max-width: 800px;
+    width: 100%;
+    margin: 40px auto;
+}
+
+.memory {
+    text-align: center;
+    position: relative;
+}
+
+.frame {
+    padding: 12px;
+    background: linear-gradient(
+        135deg,
+        #D9B45B,
+        #F4E9CF,
+        #A67C32,
+        #D9B45B
+    );
+    border: 2px solid #D9B45B;
+    border-radius: 12px;
+    box-shadow:
+        0 0 15px rgba(217, 180, 91, 0.3),
+        0 0 30px rgba(107, 74, 150, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.frame:hover {
+    transform: translateY(-8px) rotate(-2deg);
+    box-shadow:
+        0 0 25px rgba(217, 180, 91, 0.6),
+        0 0 45px rgba(107, 74, 150, 0.5);
+}
+
+.frame img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px;
+}
+
+.caption {
+    color: #F4E9CF;
+    margin-top: 15px;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.frame {
+    background: #D9B45B;
+    padding: 10px;
+    color: #241333;
+    box-shadow: 0 0 20px #D9B45B40;
+}
+
+.frame img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #6B4A96;
+}
+
+.frame p {
+    font-size: 14px;
+    margin: 12px 5px;
+}
+
+.letter {
+    background: #F4E9CF;
+    color: #59482D;
+    padding: 35px 25px;
+    max-width: 650px;
+    width: 100%;
+    border-radius: 5px;
+    line-height: 2;
+    box-shadow: 0 0 30px #D9B45B40;
+}
+
+.letter h1 {
+    color: #6B4A96;
+} 
+
+.myletter {
+    text-align: left;
+}
+
+.myletters {
+    text-align: left;
+}
+
+.myletters2 {
+    text-align: left;
+}
+
+.sig {
+    text-align: left;
+}
+
+.star {
+    font-size: 100px;
+    color: #D9B45B;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        transform: scale(0.8);
+        opacity: 0.6;
+        text-shadow: 0 0 10px #D9B45B;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+        text-shadow: 0 0 40px #D9B45B;
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .frame img {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: INVITATION -->
+<section class="page active" id="invitation">
+
+    <div class="card">
+        <p>✦ A little invitation ✦</p>
+
+        <h1>A Passage to Somewhere Only We Know</h1>
+
+        <p>
+            Somewhere beyond the stars, a little world awaits.
+            A place woven from memories, moments, and things
+            I never wanted to forget.
+        </p>
+
+        <p>Would you like to wander?</p>
+
+        <button onclick="showPage('portal')">
+            Open the Invitation ✦
+        </button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 2: PORTAL -->
+<section class="page" id="portal">
+
+    <h1>The Passage</h1>
+
+    <p>
+        Beyond this veil lies a universe of little moments
+        that found their way into my heart.
+    </p>
+
+    <div class="portal">
+        <button class="portal-button" onclick="showPage('gallery')">
+            Enter
+        </button>
+    </div>
+
+    <p>Somewhere, the stars are calling you.</p>
+
+</section>
+
+
+<!-- PAGE 3: GALLERY -->
+<section class="page" id="gallery">
+
+    <h1>Fragments of Our Little Universe</h1>
+
+    <p>
+        Every little memory left a trace of light.
+        Here are some of the stars we made together.
+    </p>
+
+    <div class="gallery">
+
+        <div class="memory">
+            <div class="frame">
+                <img src="Images/1.jpg" alt="Memory one">
+            </div>
+            <p class="caption">
+                A moment that quietly became one of my favorites.
+            </p>
+        </div>
+
+        <div class="memory">
+            <div class="frame">
+                <img src="Images/2.jpg" alt="Memory two">
+            </div>
+            <p class="caption">
+                Somehow, the ordinary became something worth remembering.
+            </p>
+        </div>
+
+        <div class="memory">
+            <div class="frame">
+                <img src="Images/3.jpg" alt="Memory three">
+            </div>
+            <p class="caption">
+                A little piece of happiness I wish I could keep forever.
+            </p>
+        </div>
+
+        <div class="memory">
+            <div class="frame">
+                <img src="Images/4.jpg" alt="Memory four">
+            </div>
+            <p class="caption">
+                And if I could relive it, I'd still choose you.
+            </p>
+        </div>
+
+    </div>
+
+    <button onclick="showPage('letter')">
+        Continue to My Letter ✦
+    </button>
+
+</section>
+
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="letter">
+
+    <div class="letter">
+
+        <h1>A Letter From the One Who Made This World</h1>
+
+        <p class="myletter">Dear Mister Ko,</p>
+
+        <p class="myletters">
+            Happy 1st year anniversary mister ko, mahal na mahal kita. 
+            Akalain mo 'yon? Isang taon na tayo, ang bilis ng panahon, 
+            pero marami akong hindi malilimutang moments na'tin sa loob ng 12 months. 
+            Isa na iyon ay ang paggawa sa mga bagay na sinasabi ko sa'yo nung magkausap 
+            palang tayo. Ang paggawa ng bulaklak, pagsulat ng letters sa'kin, at pagkanta, 
+            ay labis kong nagustuhan, makikita talaga na'tin d'yan na uto uto ka, 
+            at nauto rin ako, parehas tayong utot, kapag pinagsama, 
+            masarap na simoy ng hangin ang bubungad. Pero joke aside, 
+            I didn't expect that much na gagawin mo, and that's what I love the most about you, 
+            I know sometimes, I might say na you keep disappointing me, 
+            pero all throughout our relationship, I was really thankful, 
+            and never felt unloved, because you always make sure that you love me so much and I love you din. 
+            Wahaha. At ang pinaka never kong malilimutan, yung nagmeet up na tayo, 
+            I'm really unprepared na pupuntahan mo 'ko, I have this kind of attitude na go lang ng go, 
+            even myself doubt about it, pero you really planned to meet me that day, 
+            and I love how you make it like a goal for us to meet without letting anything to stop us. 
+            That moment na nagkita tayo harap harapan, sobrang mahiyain mo, 
+            and I can feel how brave you are, because I know that you might feel shy, 
+            kasi first time, but you're so brave to still get in here sa manila just to meet me. 
+            You risked so far for me, and I love that you are always generous, 
+            not only to me but for other people. 
+            I'm so lucky to have someone na never ako tinitipid at binibigay ang makakaya para sa akin. 
+            I think the favorite part of my life was being with you on the bubong, hahaha, 
+            and those days na napupuslit pa kita. Doon ko naranasan na parang naka-live in na tayo, 
+            and I'm so so thankful kasi kahit mahirap, kinaya mo, 
+            at ikaw pa madalas magasikaso para sa pagkain na'tin, 
+            yung panonood na'tin ng movies habang kumakain, yung pagluluto mo ng itlog na medyo maalat, 
+            yung kwekkwek na binili mo kasama ang ice cream, yung mga mcdo na may chicken na, 
+            fries na, at mcfloat pa, na para bang bigtime na tayo. 
+            Although even those moments are not as good as what other people to think are, 
+            I'm still happy that I risked it with you, and I will always love sleeping besides you. 
+            Those were the time na nasa unang part tayo ng relationship. And I guess, up until now, 
+            you're still there for me, even tho na napapagod ka na sa work, at nahihirapan na sa akin, 
+            you still do an effort for me, and I will always cherish those moments na hindi mo ako pinapabayaan. 
+            I know having me was quite hard to keep, but I promise you na hindi kita iiwan, 
+            kahit wala ka ng pamasahe paguwi, sabay tayong maglalakad.
+        </p>
+
+        <p class="myletters2">
+            Now that we stays things so strong, 
+            alam kong marami pa tayong happy moments na mahaharap, 
+            and I am excited to meet every version of us in the future. 
+            I mean look at us right now, our life changed, how we live, 
+            where we live, how we think, and how we react in every situation. 
+            For 1 year being together, nakilala na'tin ang isa't isa, 
+            hindi man buo, pero sapat upang mapanatili. 
+            Alam kong marami pa tayong magiging tampuhan at away, 
+            pero sana hindi ito magiging dahilan upang masira tayo, 
+            kahit ang panahon man o ang ibang tao ang sisira, 
+            sana mas tumatag pa tayo, at mapatunayang seryoso tayo sa isa't isa. 
+            I love you so so so much mister ko 😘
+        </p>
+
+        <p class="sig">With love, <br>
+           Misis Mo ♡
+        </p>
+
+    </div>
+
+    <button onclick="showPage('ending')">
+        Follow the Last Star
+    </button>
+
+</section>
+
+
+<!-- PAGE 5: ENDING -->
+<section class="page" id="ending">
+
+    <div class="star">✦</div>
+
+    <h1>A Star Left Behind</h1>
+
+    <p>
+        And so, the little world returns to its quiet.
+        But the memories you found here were never meant
+        to disappear.
+    </p>
+
+    <p>
+        Some places are carried with us.
+    </p>
+
+    <p>Until the next time our stars meet. ✦</p>
+
+    <button onclick="showPage('gallery')">
+        Return to Our Universe
+    </button>
+
+</section>
+
+
+<script>
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
